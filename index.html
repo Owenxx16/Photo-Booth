@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Booth</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>📸 Photo Booth</h1>
+        <p>Chụp ảnh trực tiếp từ webcam, thêm hiệu ứng và tải xuống.</p>
+      </header>
+
+      <main class="grid">
+        <section class="camera-panel card">
+          <div class="camera-wrap">
+            <video id="video" autoplay playsinline muted></video>
+            <div id="countdown" class="countdown hidden">3</div>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn" class="btn">Bật camera</button>
+            <button id="switchBtn" class="btn secondary">Đổi camera</button>
+            <button id="captureBtn" class="btn primary" disabled>Chụp ảnh</button>
+            <button id="downloadBtn" class="btn secondary" disabled>Tải ảnh mới nhất</button>
+          </div>
+
+          <div class="settings">
+            <label>
+              Hiệu ứng
+              <select id="filterSelect">
+                <option value="none">Không</option>
+                <option value="grayscale(1)">Đen trắng</option>
+                <option value="sepia(0.8)">Vintage</option>
+                <option value="contrast(1.2) saturate(1.4)">Tăng màu</option>
+                <option value="hue-rotate(40deg)">Cool</option>
+              </select>
+            </label>
+
+            <label>
+              Đếm ngược
+              <select id="timerSelect">
+                <option value="0">Không</option>
+                <option value="3">3 giây</option>
+                <option value="5">5 giây</option>
+                <option value="10">10 giây</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="gallery-panel card">
+          <div class="gallery-header">
+            <h2>Ảnh đã chụp</h2>
+            <button id="clearBtn" class="btn danger">Xóa tất cả</button>
+          </div>
+          <div id="gallery" class="gallery"></div>
+        </section>
+      </main>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>
